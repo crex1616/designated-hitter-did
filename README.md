@@ -74,6 +74,8 @@ python src/04_event_study.py
 python src/05_robustness.py   # not yet written
 python src/06_league_trends.py   # needs output/tables/event_study.csv from 04 for its gap plots
 python src/07_offense_window.py
+python src/08_brief_figures.py   # research-brief figures and tables (needs 03 and 04 outputs)
+python src/09_research_brief.py  # builds output/research_brief.docx (needs python-docx)
 ```
 
 ## Repository layout
@@ -89,6 +91,8 @@ src/
   05_robustness.py   robustness checks (to come)
   06_league_trends.py  DiD with AL-specific linear trends
   07_offense_window.py AL vs. NL offensive trends zoomed to 1969-1976 (Figure 1b)
+  08_brief_figures.py  compact figures and small tables for the research brief
+  09_research_brief.py builds the four-page research brief (Word)
   plot_style.py      shared style for Figures 1-3 (imported by 02, 04, 06)
 output/
   figures/           all plots (PNG)
@@ -114,6 +118,9 @@ requirements.txt     Python dependencies
 | `output/figures/fig2_event_study.{png,pdf}` | **Figure 2.** Year-by-year AL–NL difference relative to 1972, with 95% intervals (batting in points, attendance in %) |
 | `output/tables/league_trends.{csv,tex}` | DiD estimates with no trend, an AL trend fit on 1969–76, and an AL trend fit on 1969–72 only |
 | `output/figures/fig3_robustness.{png,pdf}` | **Figure 3.** The DH effect under the standard estimate and the two trend adjustments, for each outcome |
+| `output/research_brief.{docx,pdf}` | Four-page research brief for a lay audience (PDF exported from Word) |
+| `output/figures/brief_fig{1..4}_*.{png,pdf}` | Brief figures: raw AL/NL trends, AL–NL gaps with before/after averages, effects in % with 95% intervals, effects against three different pre-period baselines |
+| `output/tables/brief_{glance,effects_pct,rebaseline,baseline_compare}.csv` | Numbers quoted in the brief: league means by period, effects rescaled to %, and effects measured against 1972 only / 1969–72 / 1969–71 |
 | `output/figures/archive/` | Earlier versions of Figures 1–3, kept for reference |
 | `output/figures/league_trends_gap_all.png`, `league_trends_gap_<outcome>.png` | The AL–NL gap by year with each fitted trend line, showing where the trend-adjusted estimates come from |
 

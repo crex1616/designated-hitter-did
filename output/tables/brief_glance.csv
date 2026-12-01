@@ -1,0 +1,5 @@
+outcome,label,AL_before,AL_after,NL_before,NL_after,did_coef,did_p
+BA,Batting average,0.24532,0.25786,0.25197,0.25537,0.00895,0.01824
+R_per_G,Runs per game,3.89841,4.17097,4.09658,4.10239,0.27439,0.08189
+HR_per_G,Home runs per game,0.78634,0.71072,0.76548,0.66593,0.02748,0.60943
+att_per_home_game,Attendance per home game,12379.61887,14025.73484,16803.82352,17211.25967,0.13162,0.37753

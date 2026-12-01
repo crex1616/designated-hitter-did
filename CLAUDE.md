@@ -94,6 +94,8 @@ python src/04_event_study.py
 python src/05_robustness.py
 python src/06_league_trends.py # reads output/tables/event_study.csv, so run after 04
 python src/07_offense_window.py # Figure 1b: offensive trends, 1969-1976 only
+python src/08_brief_figures.py  # research-brief figures + tables (reads 03/04 outputs)
+python src/09_research_brief.py  # -> output/research_brief.docx; export PDF from Word
 ```
 
 ## Project status
@@ -104,6 +106,8 @@ python src/07_offense_window.py # Figure 1b: offensive trends, 1969-1976 only
 - [x] Phase 5: event study (`04_event_study.py`)
 - [ ] Phase 6: robustness (`05_robustness.py`). Its check list was written for the old 1969–1996 window and needs to be revisited with the user.
 - [x] Extra (user request): league-specific linear trends (`06_league_trends.py`). This script has three specs: baseline; `AL × (year − 1972)` fit over the full window; and the AL trend identified from 1969–72 only (post years saturated with AL × year dummies, effect = average post deviation, via `t_test`). The gap plots read the event-study points from `04`'s output, and their trend lines use the regression slopes anchored to those points.
+
+- [x] Extra (check-in 5): four-page lay research brief (`08_brief_figures.py`, `09_research_brief.py` -> `output/research_brief.{docx,pdf}`). Every number in it is read from `output/tables/`; rerun 08 then 09 if estimates change.
 
 ## Findings so far that later work should keep in mind
 - In 1972 the AL had a sharp, AL-only dip in BA, R/G, and HR/G (`output/tables/yearly_means.csv`). Since 1972 is the event-study reference year, the R/G and HR/G leads come out positive (joint pre-trend p = 0.09 and 0.11). This is the mean-reversion threat from the proposal. Robustness checks should include re-anchoring the event study (e.g., on 1971 or on the 1969–71 average) and dropping 1972.
